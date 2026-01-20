@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - หน้าเดียว</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: #0b0b0b;
+            color: #f2f2f2;
+            line-height: 1.8;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Background */
+        .background {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(rgba(0, 0, 0, .2), rgba(0, 0, 0, .4)), url("https://images.unsplash.com/photo-1518770660439-4636190af475");
+            background-size: cover;
+            background-position: center;
+            z-index: -1;
+        }
+
+        /* Navbar */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, .4);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+        }
+
+        nav h1 {
+            color: #ff2b2b;
+            letter-spacing: 2px;
+            font-size: 20px;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 14px;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #ff2b2b;
+            transition: .3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hamburger */
+        .hamburger {
+            display: none;
+            font-size: 24px;
+            color: #ff2b2b;
+            cursor: pointer;
+        }
+
+        @media(max-width:768px) {
+            nav ul {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: rgba(0, 0, 0, .9);
+            }
+
+            nav ul.active {
+                display: flex;
+            }
+
+            .hamburger {
+                display: block;
+            }
+        }
+
+        /* Section */
+        section {
+            padding: 120px 8%;
+        }
+
+        .section-title {
+            font-size: 32px;
+            margin-bottom: 40px;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 60px;
+            height: 3px;
+            background: #ff2b2b;
+            display: block;
+            margin-top: 10px;
+        }
+
+        /* Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all .9s ease;
+        }
+
+        .reveal.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hero / Home */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .hero h2 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+        }
+
+        .hero h2 span {
+            color: #ff2b2b;
+        }
+
+        .hero p {
+            opacity: .85;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero button {
+            padding: 14px 36px;
+            background: #ff2b2b;
+            border: none;
+            color: #fff;
+            cursor: pointer;
+            transition: all .3s;
+            box-shadow: 0 4px 15px rgba(255, 43, 43, .5);
+        }
+
+        .hero button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(255, 43, 43, .7);
+        }
+
+        .hero .author {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #ff2b2b;
+            opacity: 0.9;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+        }
+
+        /* About */
+        .about {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .about-box {
+            background: rgba(255, 255, 255, .04);
+            padding: 30px;
+            border-radius: 14px;
+            transition: all .3s;
+        }
+
+        .about-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(255, 43, 43, .3);
+        }
+
+        .about-box p {
+            line-height: 1.6;
+        }
+
+        /* Skills */
+        .skills {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .skill {
+            background: rgba(255, 255, 255, .04);
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .bar {
+            width: 100%;
+            height: 6px;
+            background: #222;
+            border-radius: 10px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+
+        .bar div {
+            height: 100%;
+            background: #ff2b2b;
+            transition: width 1s ease;
+            width: 0;
+        }
+
+        /* Projects */
+        .projects {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .project {
+            background: rgba(255, 255, 255, .04);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: .4s;
+            cursor: pointer;
+        }
+
+        .project:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(255, 43, 43, .4);
+        }
+
+        .project img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .project-info {
+            padding: 20px;
+        }
+
+        .tags {
+            font-size: 12px;
+            color: #ff2b2b;
+            margin-top: 6px;
+        }
+
+        /* Philosophy */
+        .philosophy-section {
+            background: rgba(255, 43, 43, .03);
+            padding: 80px;
+            border-radius: 12px;
+        }
+
+        .philosophy-box {
+            margin-bottom: 30px;
+            transition: all .3s;
+        }
+
+        .philosophy-box:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Contact */
+        .contact {
+            max-width: 600px;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 15px;
+            background: #111;
+            border: 1px solid #222;
+            color: #fff;
+        }
+
+        textarea {
+            resize: none;
+            height: 120px;
+        }
+
+        .contact button {
+            width: 100%;
+            padding: 14px;
+            background: #ff2b2b;
+            border: none;
+            color: #fff;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .contact button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 43, 43, .5);
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px;
+            text-align: center;
+            opacity: .6;
+        }
+
+        footer a {
+            color: #ff2b2b;
+            text-decoration: none;
+            transition: .3s;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+            opacity: 1;
+        }
+
+        footer .author {
+            color: #ff2b2b;
+            font-weight: 600;
+        }
+
+        /* Back to top button */
+        #backToTop {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            padding: 12px 14px;
+            background: #ff2b2b;
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: none;
+            z-index: 100;
+            transition: .3s;
+        }
+
+        #backToTop:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 43, 43, .5);
+        }
+
+        /* Responsive */
+        @media(max-width:768px) {
+            .hero h2 {
+                font-size: 36px;
+            }
+
+            .about {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="background"></div>
+
+    <nav>
+        <h1>PORTFOLIO</h1>
+        <div class="hamburger">&#9776;</div>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#philosophy">Philosophy</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- หน้า Home -->
+    <section class="hero reveal" id="home">
+        <div class="hero-content">
+            <h2>I'm <span>Web Developer</span></h2>
+            <p>นักพัฒนาเว็บไซต์โฟกัส Front-end และระบบต่อยอดได้จริง</p>
+            <p class="author">Created by: เขียนโดย ปุญญาพัฒน์ ศรีสุวรรณ</p>
+            <button onclick="scrollToSection('about')">About Me</button>
+        </div>
+    </section>
+
+    <!-- หน้า About -->
+    <section id="about" class="reveal">
+        <h2 class="section-title">About Me</h2>
+        <div class="about">
+            <div class="about-box reveal">
+                <h3>Profile</h3>
+                <p>เงียบ ทำงานจริงจัง เน้นคุณภาพ</p>
+            </div>
+            <div class="about-box reveal">
+                <h3>Focus</h3>
+                <p>HTML / CSS / JavaScript / Responsive / Website Structure</p>
+            </div>
+            <div class="about-box reveal" style="grid-column:1/-1;">
+                <h2>เกี่ยวกับผม – สายเทค</h2>
+                <p>
+                    ผมเป็นคนสายเทคโดยแท้ ไม่ใช่แค่เพียงสนใจอุปกรณ์หรือแอปใหม่ ๆ แต่ผมหลงใหลในการสร้างสิ่งใหม่ ๆ
+                    ด้วยมือของตัวเอง ผมมักใช้เวลาเรียนรู้เทคโนโลยีตั้งแต่พื้นฐานจนถึงระดับสูง ตั้งแต่ HTML และ CSS
+                    สำหรับสร้างเว็บไซต์ส่วนตัว ไปจนถึง JavaScript และ Framework ต่าง ๆ
+                    เพื่อให้เว็บไซต์มีฟังก์ชันการทำงานแบบไดนามิก
+
+                    การเขียนโค้ดสำหรับผมไม่ใช่แค่การแก้ปัญหา แต่เป็นการทดลองไอเดียใหม่ ๆ
+                    และทำให้สิ่งที่คิดอยู่ในหัวกลายเป็นจริง
+                    ทุกครั้งที่เห็นฟังก์ชันที่ผมสร้างทำงานได้อย่างราบรื่นและสวยงาม ผมรู้สึกตื่นเต้นและภาคภูมิใจ
+                    <hr>
+                <h3>การเรียนรู้และพัฒนาอย่างต่อเนื่อง</h3>
+                <p>ผมเชื่อว่าการเป็นสายเทคไม่ใช่แค่ตามทันเทคโนโลยี
+                    แต่ต้องเข้าใจและสามารถสร้างเทคโนโลยีให้ตอบโจทย์ความต้องการจริง ผมสนุกกับการเรียนรู้ Framework ใหม่ ๆ
+                    ปรับแต่ง UI ให้ใช้งานง่ายและดูดี รวมถึงใช้เครื่องมือช่วยพัฒนาที่ทำให้โค้ดมีประสิทธิภาพและเป็นระบบ
+                    ผมไม่กลัวข้อผิดพลาด เพราะแต่ละบั๊กคือบทเรียนที่ทำให้เก่งขึ้น
+                    ผมยังชอบสำรวจเทคโนโลยีใหม่ ๆ เช่น AI, Blockchain, Cloud Computing และ Cybersecurity
+                    เพราะการเข้าใจเทคโนโลยีเหล่านี้ช่วยให้ผมสามารถสร้างสิ่งที่ตอบโจทย์โลกอนาคตได้
+                </p>
+                <hr>
+                <h3>โปรเจกต์และการสร้างสรรค์</h3>
+                <p>ผมมักทำโปรเจกต์ส่วนตัวเป็นประจำ เช่น<br>
+
+                    .สร้างเว็บไซต์พอร์ตโฟลิโอเพื่อโชว์ผลงาน<br>
+
+                    .พัฒนาเว็บแอปเล็ก ๆ ที่ช่วยแก้ปัญหาในชีวิตประจำวัน<br>
+
+                    .ทดลองสร้างระบบอัตโนมัติที่ทำให้การทำงานง่ายขึ้น<br>
+
+                    สิ่งเหล่านี้ช่วยฝึกทักษะและทำให้เข้าใจหลักการทำงานของเทคโนโลยีอย่างลึกซึ้ง
+                    การเป็นสายเทคสอนให้ผมคิดอย่างเป็นระบบ วิเคราะห์ปัญหา และหาวิธีแก้ไขที่มีประสิทธิภาพ
+                </p>
+                <hr>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="reveal">
+        <h2 class="section-title">Skills</h2>
+        <div class="skills">
+            <div class="skill reveal">HTML<div class="bar">
+                    <div data-width="90%"></div>
+                </div>
+            </div>
+            <div class="skill reveal">CSS<div class="bar">
+                    <div data-width="85%"></div>
+                </div>
+            </div>
+            <div class="skill reveal">JavaScript<div class="bar">
+                    <div data-width="70%"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="reveal">
+        <h2 class="section-title">Projects</h2>
+        <div class="projects">
+            <div class="project reveal">
+                <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085">
+                <div class="project-info">
+                    <h4>Portfolio Website</h4>
+                    <p>เว็บพอร์ตโฟลิโอ Responsive</p>
+                    <p class="tags">HTML / CSS / JS</p>
+                </div>
+            </div>
+            <div class="project reveal">
+                <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c">
+                <div class="project-info">
+                    <h4>Landing Page</h4>
+                    <p>หน้าเว็บแนะนำสินค้า</p>
+                    <p class="tags">HTML / CSS</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Philosophy -->
+    <section id="philosophy" class="reveal">
+        <h2 class="section-title">Work Philosophy</h2>
+        <div class="philosophy-section">
+            <div class="philosophy-box reveal">
+                <h3>Simple</h3>
+                <p>ดีไซน์ต้องไม่รบกวนผู้ใช้ ทุกองค์ประกอบมีเหตุผล</p>
+            </div>
+            <div class="philosophy-box reveal">
+                <h3>Structure</h3>
+                <p>โครงสร้างอ่านง่าย รองรับการขยายระบบ Login / Dashboard</p>
+            </div>
+            <div class="philosophy-box reveal">
+                <h3>Focus</h3>
+                <p>ทำงานเงียบ ไม่รีบโชว์ แต่ผลงานต้องพูดแทนทั้งหมด</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="reveal">
+        <h2 class="section-title">Contact</h2>
+        <div class="contact reveal">
+            <input type="text" placeholder="Your Name">
+            <input type="email" placeholder="Email">
+            <textarea placeholder="Message"></textarea>
+            <button>Send Message</button>
+        </div>
+    </section>
+
+    <!-- Back to top -->
+    <button id="backToTop">&#8679;</button>
+
+    <!-- Footer -->
+    <footer>
+        © 2026 Your Name | <span class="author">Created by: เขียนโดย ปุญญาพัฒน์ ศรีสุวรรณ|Facebook:Punyawat Srisuwan
+    </footer>
+
+    <script>
+        // Smooth scroll
+        function scrollToSection(id) { document.getElementById(id).scrollIntoView({ behavior: 'smooth' }); }
+
+        // Scroll Reveal + Skills Bar
+        const reveals = document.querySelectorAll('.reveal');
+        const skillBars = document.querySelectorAll('.bar div');
+        const backToTop = document.getElementById('backToTop');
+
+        function revealOnScroll() {
+            reveals.forEach(el => {
+                const top = el.getBoundingClientRect().top;
+                if (top < window.innerHeight * 0.85) { el.classList.add('show'); }
+            });
+            const skillsSection = document.getElementById('skills');
+            if (skillsSection.getBoundingClientRect().top < window.innerHeight * 0.85) {
+                skillBars.forEach(bar => { bar.style.width = bar.getAttribute('data-width'); });
+            }
+            if (window.scrollY > 300) { backToTop.style.display = 'block'; }
+            else { backToTop.style.display = 'none'; }
+        }
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll();
+
+        // Back to top
+        backToTop.addEventListener('click', () => { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+        // Hamburger Menu
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('nav ul');
+        hamburger.addEventListener('click', () => { navMenu.classList.toggle('active'); });
+    </script>
+</body>
+
+</html>
